@@ -1,0 +1,82 @@
+{
+  "manifest" : {
+    "allowedNetworkOrigins" : [
+
+    ],
+    "apiVersion" : {
+      "major" : 2,
+      "minor" : 0,
+      "preview" : 2
+    },
+    "contributions" : [
+      {
+        "configuration" : {
+          "title" : "Import Documents"
+        },
+        "id" : "open-importer",
+        "kind" : "command",
+        "requiredGrants" : [
+          "command.register"
+        ]
+      },
+      {
+        "configuration" : {
+          "anchor" : "extensions",
+          "commandID" : "open-importer"
+        },
+        "id" : "open-importer-menu",
+        "kind" : "menu-item",
+        "requiredGrants" : [
+          "menu.register"
+        ]
+      },
+      {
+        "configuration" : {
+          "activationCommand" : "open-importer",
+          "adapter" : "declarative-content",
+          "contentOwner" : "extension-runtime",
+          "order" : "20",
+          "privacy" : "document-content",
+          "scope" : "application",
+          "slot" : "application.utility-window",
+          "systemImage" : "square.and.arrow.down",
+          "title" : "Import Documents"
+        },
+        "id" : "import-window",
+        "kind" : "surface",
+        "requiredGrants" : [
+          "surface.register"
+        ]
+      }
+    ],
+    "entryPoint" : "Sources/main.js",
+    "hostWarmupRequirements" : [
+      {
+        "kind" : "document-converter",
+        "timing" : "system-idle"
+      }
+    ],
+    "id" : "com.markdownql.document-import",
+    "license" : "MIT",
+    "minimumAppVersion" : "5.0.0",
+    "name" : "Document Import",
+    "publisher" : "MarkdownQL",
+    "requestedGrants" : [
+      "menu.register",
+      "command.register",
+      "document.import",
+      "surface.register"
+    ],
+    "runtime" : "javascript",
+    "runtimeActivationPolicy" : "on-command",
+    "version" : "1.0.1"
+  },
+  "modulePaths" : [
+    "Sources/main.js"
+  ],
+  "resourcePaths" : [
+    "CHANGELOG.md",
+    "Evolution/change.json",
+    "Evolution/replay.json"
+  ]
+}
